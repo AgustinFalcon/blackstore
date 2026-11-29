@@ -1,5 +1,21 @@
 # BlackStore documentation baseline 1.0.0
 
+## Master vigente — showcase integrado, reconciliación 2026-11-29
+
+`master b23902e43e2c866e20959bd88f26748f7d2be192` contiene PR #72
+(head `019e6087`, merge `cf61c25a`) y PR #73 (head `074247a0`, merge
+`b23902e`). Verify del head final #72 `45001319162` terminó 4/4 PASS.
+No se acredita CI post-merge #72/#73 en este cierre. La evidencia y los límites
+están en el [cierre showcase](wip/20261122-blackstore-ferreteria-showcase/4-implementation/showcase-evidence.md).
+Las cabeceras anteriores quedan como cortes históricos.
+
+El showcase demo está integrado; los pendientes históricos del core local
+absorbidos por #51–#61 no constituyen una cola nueva. Siguen pendientes la
+aprobación del piloto, contrato canónico, adapter live y homologaciones
+externas. StoreCore↔BlackStore sólo puede integrarse en `release/1.0` después
+de los gates de facturación y Correo Argentino. Este corte documental no crea
+esa rama ni acredita homologación, activación, tag, deploy o publicación.
+
 ## Master vigente — reconciliación integrada 2026-11-16
 
 `master ad411c2` integra el PR documental #70 (head `782d6b6`). Verify del PR
