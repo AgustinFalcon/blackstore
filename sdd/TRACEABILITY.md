@@ -1,13 +1,21 @@
 # RTM — `blackstore-pilot`
 
-## Precedencia canónica — 2026-11-16
+## Precedencia canónica — 2026-11-29
 
 Las matrices siguientes preservan el estado de diseño e implementación que
 tenía cada corte cuando fue escrito. No representan la cola ejecutable actual:
 PR #51 cerró los residuales CLR; PR #56 cerró POSC-E; PR #61 absorbió la
 aceptación acumulada DCT/CLR/POSC y la paridad productiva; PR #69 endureció la
 proyección autoritativa posterior al cobro; PR #70 integró la reconciliación
-documental. `master ad411c2` y `STATUS.md` gobiernan el estado vigente.
+documental. PR #72 integró el showcase (head `019e6087`, merge `cf61c25a`,
+Verify `45001319162` 4/4 PASS); PR #73 ajustó la aceptación del fallback local
+(head `074247a0`, merge `b23902e`). `master b23902e` y `STATUS.md` gobiernan
+el estado vigente. No se acredita CI post-merge #72/#73.
+
+BFS-01..04 → catálogo, dataset, flujos y aceptación demo integrados; ver
+[evidencia showcase](wip/20261122-blackstore-ferreteria-showcase/4-implementation/showcase-evidence.md).
+Piloto companion, contrato canónico, adapter live y homologaciones conservan
+sus gates externos abiertos; no son tareas históricas superseded del core.
 
 Esto no convierte la demo en backend real ni habilita StoreCore live, ARCA,
 Correo Argentino, proveedores de pago, deploy, homologación o `release/1.0`.

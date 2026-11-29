@@ -17,7 +17,7 @@ Formalizes the BlackStore StoreCore HTTP adapter. It consumes only StoreCore's c
 
 - BlackStore `20260921-blackstore-pilot`: this WIP resolves `DEFERRED-STORECORE-CONNECTOR-001` for local loopback/fixture (ADP-001..010). Live companion remains unauthorized.
 - StoreCore `20260921-storecore-pos-integration-contract-v1`: producer of the contract/evidence; its 12-task plan is unchanged.
-- Canonical YAML baseline `1.0.0-draft`: `C:/Users/agustin/Desktop/StoreCore/sdd/wip/20260921-storecore-pos-integration-contract-v1/2-technical/api/blackstore-integration.openapi.yaml`.
+- Canonical YAML baseline `1.0.0-draft`: `../StoreCore/sdd/wip/20260921-storecore-pos-integration-contract-v1/2-technical/api/blackstore-integration.openapi.yaml` (logical sibling repository reference; resolve against the actual StoreCore checkout, not an obsolete workstation Desktop path).
 - Canonical SHA-256 baseline: `7b907a2e11c52a66b7253407fb3f9450cae7b792beccf34c1636be9d3945de30`.
 - Any version or digest change requires Sol re-review before any code may run.
 

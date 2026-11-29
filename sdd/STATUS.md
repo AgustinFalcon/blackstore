@@ -1,5 +1,31 @@
 # Estado canónico del SDD — BlackStore
 
+## Master vigente — cierre showcase reconciliado 2026-11-29
+
+Base remota comprobada: `origin/master b23902e43e2c866e20959bd88f26748f7d2be192`.
+PR [#72](https://github.com/AgustinFalcon/blackstore/pull/72) integró la demo
+ferretera con head `019e6087a6768d7c09ff29d06999ccb138fe4e13` y merge
+`cf61c25a25e0e50e9bc7bf054fed387dc09c3965`. Verify del head final
+[45001319162](https://github.com/AgustinFalcon/blackstore/actions/runs/45001319162)
+terminó 4/4 PASS (`backend`, `frontend`, `frontend-browser`, `dct-browser`).
+PR [#73](https://github.com/AgustinFalcon/blackstore/pull/73), head `074247a0`,
+quedó integrado como `b23902e43e2c866e20959bd88f26748f7d2be192`: ajusta la
+aserción browser para aceptar el fallback local de imagen. No se dispone en
+este cierre de evidencia CI post-merge para #72 ni #73; no se les atribuye PASS.
+
+El alcance showcase está completo en el modo demo en memoria. Este cierre
+documental no ejecuta ni revalida runtime. Prevalece sobre las cabeceras
+históricas siguientes y sobre sus referencias locales a master o PRs abiertos.
+La aceptación local DCT/CLR/POSC/ODR y presentación fue absorbida por #51–#61;
+sus tareas históricas superseded no vuelven a ser pendientes de implementación.
+
+Los pendientes reales siguen siendo piloto companion, aprobación del contrato
+canónico y del adapter live, credenciales por referencia y homologaciones
+externas. No se declaran aprobados por la demo ni por CI. Fixture/fail-closed
+continúa predeterminado. La integración operativa StoreCore↔BlackStore queda
+exclusivamente para `release/1.0`, después de los gates aprobados de facturación
+y Correo Argentino; sin activación, canary, deploy, tag ni publicación.
+
 ## Master vigente y reconciliación documental integrada — 2026-11-16
 
 `master ad411c2e36fa5702e0ea2a855858b45141f159ba` integra el PR #70,

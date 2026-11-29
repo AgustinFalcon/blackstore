@@ -3,6 +3,7 @@
 Estado: complete
 Fecha: 2026-11-22
 Base: master ff22c12
+Reconciliación documental: 2026-11-29, sobre `origin/master b23902e`.
 
 ## Objetivo
 
@@ -45,5 +46,11 @@ coherente con StoreCore, sin habilitar StoreCore live ni proveedores externos.
 - Arqueo de un turno reabierto reinicia el declarado al nuevo fondo esperado.
 - Evidencia local: [showcase-evidence.md](4-implementation/showcase-evidence.md).
 - Implementación exacta: `67fc4e12ae4d08bd679fab1721544d48c30535e3`.
-- PR hospedado: `#72`; Verify `45000055529`, cuatro jobs PASS.
+- PR #72 integrado: head final `019e6087a6768d7c09ff29d06999ccb138fe4e13`,
+  merge `cf61c25a25e0e50e9bc7bf054fed387dc09c3965`.
+- Verify del head final: `45001319162`, cuatro jobs PASS. `45000055529`
+  pertenece al corte previo de implementación y se conserva como antecedente.
+- PR #73 integrado: head `074247a0`, merge
+  `b23902e43e2c866e20959bd88f26748f7d2be192`; aceptación de fallback local.
+- CI post-merge #72/#73 no acreditado por la evidencia disponible en este cierre.
 
