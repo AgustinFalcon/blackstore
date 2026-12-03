@@ -1,0 +1,18 @@
+---
+description: Migraciones BlackStore forward, inmutabilidad publicada y evidencia de upgrade y privilegios.
+alwaysApply: true
+---
+
+# Migraciones BlackStore
+
+- Aplicar la entrada portable de `AGENTS.md` y el alcance/GO del WIP activo. Migraciones exclusivamente en la DB BlackStore; no SQL, FDW, dblink ni credenciales hacia la DB StoreCore.
+- No editar, borrar, renombrar ni renumerar una migración publicada. Una corrección es otra migración forward; no usar repair, baseline o limpieza para esconder divergencia del histórico.
+- Antes de asignar versión, reconciliar el master real y los cortes abiertos. Registrar dueño, versión y dependencias en el SDD aprobado; una colisión requiere coordinar ese plan antes de implementar. Esta regla no reserva ningún número.
+- Comparar blobs de las migraciones publicadas contra un SHA publicado identificado. Validar desde el mismo checkout solamente no demuestra que los bytes históricos estén intactos.
+- En PostgreSQL 16 ejecutar instalación limpia y upgrade desde la versión previa soportada con datos representativos; comprobar Flyway validate, histórico/checksums, FK, IDs, evidencia y una segunda ejecución sin efectos nuevos.
+- Conservar ledger, recibos, auditoría, inbox/outbox y evidencia comercial inmutables. Un backfill debe tener contrato, procedencia y prueba; no inventar hechos históricos.
+- Separar owner/provisioner de app y workers. Declarar grants/revokes mínimos, secuencias y EXECUTE; probar rutas permitidas y denegadas con los roles reales, no sólo como owner.
+- Funciones privilegiadas y guardas fijan search_path y califican relaciones autoritativas; revocar EXECUTE público salvo contrato explícito. Probar shadowing cuando corresponda.
+- Documentar rollback transaccional o restauración de backup para la aplicación operativa; sin downgrade destructivo automático. No aplicar migraciones a instalaciones por inferencia del trabajo de código.
+
+Ejemplo: ampliar un CHECK requiere una migración forward y prueba de upgrade; nunca retocar el CHECK del archivo ya publicado.

@@ -1,0 +1,17 @@
+---
+description: Tipos cerrados, traducción única de wire y pasos con responsabilidad única.
+alwaysApply: true
+---
+
+# Dominio y flujos
+
+- Estado, rol, pago, período, fórmula, procedencia, resultado, acción y paso finito son tipos cerrados. Kotlin: enum/sealed; TypeScript: constructor privado, instancias estáticas y fromWire con Unknown.
+- El borde traduce HTTP/DB/storage una vez. En frontend usar PosWireMapper y los traductores de dominio establecidos; no sumar un diccionario paralelo en vistas o stores.
+- Etiqueta, permisos y transición permitida viven en el tipo/política de dominio. Vista, store y test usan sus casos; los literales wire pertenecen a traductores y fixtures del borde.
+- Unknown es neutral y no habilita acciones ni se imprime como texto recibido. Cero conocido, evidencia ausente, estado desconocido y resultado incierto son casos distintos.
+- Agregar un caso exige pruebas del tipo y traductor, y revisar todos sus contratos: DTO, router/retorno de login, CHECK DB, persistencia, permisos y consumidores. Un tipo frontend solo no amplía un contrato backend.
+- Cada paso es un objeto con una responsabilidad; el recorrido ordena pasos. Un paso nuevo no exige reescribir los anteriores. Aplicar SOLID y mantener el dominio libre de HTTP, frameworks y UI.
+- No convertir una lectura o un estado de presentación en autorización de cobro, reserva o escritura. Mantener validación autoritativa y confirmación explícita.
+- La limitación documentada de transiciones de reserva/pago en sdd/PATTERNS.md sigue abierta hasta su corte SDD y pruebas; esta regla no acredita una política global ya implementada.
+
+Ejemplo: `CashSessionStatus.fromWire(raw).label`; no `raw === 'OPEN'` en una vista para decidir una acción de caja.
