@@ -1,0 +1,17 @@
+---
+description: Identidad staff, privacidad, autoridad comercial y límites del conector BlackStore.
+alwaysApply: true
+---
+
+# Seguridad y límites
+
+- BlackStore tiene runtime, DB e identidad staff propios. USER BlackStore no es CUSTOMER StoreCore; sin cookies compartidas, acceso cruzado a DB ni copia del ticket hacia StoreCore.
+- Backend deny-by-default: principal confiable, permisos de negocio, ownership y CSRF/origen según contrato. Headers, ID de ruta, rol enviado por browser o guard frontend no conceden autoridad.
+- No persistir credenciales en storage accesible por JavaScript; mantener la cookie HttpOnly del contrato staff vigente. En lecturas privadas, limpiar snapshots al cambiar actor/sesión/autoridad y descartar éxitos y errores tardíos; respuestas privadas llevan no-store. Probar IDOR, cambio de actor, revocación, permisos y CSRF negativos al tocar esos bordes.
+- No incluir passwords, tokens, cookies, CSRF ni payload privado crudo en logs, analytics, capturas o recibos. Usar fixtures sintéticos y evidencias redactadas; incertidumbre no se convierte en éxito ni cero.
+- Preservar intención, cuádruple client_instance_id/device_id/sale_id/operation_id, metadata contractual y outbox durable antes de HTTP. Mantener la matriz de timeout/409/410 de AGENTS/PATTERNS; no reintentar una escritura ambigua como operación nueva.
+- StoreCore conserva catálogo, precios/costos autorizados y stock. BlackStore conserva ticket, caja, gastos, arqueos y reportes. No oversell, safety-stock bypass, doble libro ni evasión fiscal; venta comercial y factura son ciclos distintos.
+- Fixtures, cache y loopback conservan procedencia/frescura tipadas; no presentarlos como proveedor live. No activar conector, credenciales, scheduler, fiscal, canary, deploy o release sin su contrato y GO específico vigente.
+- Cambios de CI preservan permisos mínimos, acciones fijadas por SHA, secretos fuera de PR no confiables y checkout sin credenciales persistidas. Reportar pruebas de seguridad que no corrieron.
+
+Ejemplo: timeout de reserve conserva la intención y consulta GET con la misma cuádruple; no fabrica una nueva venta para ocultar el resultado incierto.

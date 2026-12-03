@@ -4,6 +4,17 @@ Repositorio SDD del POS presencial. Un comercio, una VM, una PostgreSQL **propia
 
 Leer `sdd/STATUS.md`, `sdd/PROJECT.md`, `sdd/PATTERNS.md` y el WIP activo antes de actuar.
 
+## Gobernanza portable
+
+Estas obligaciones aplican con cualquier agente, aunque no cargue reglas `.mdc`. Las reglas enlazadas detallan la evidencia exigida; el WIP aprobado define el alcance y ninguna regla concede GO ni activa integraciones.
+
+- **Migraciones:** SQL publicado es inmutable en bytes, nombre y versión. Sólo migraciones forward con versión coordinada en el SDD aprobado de BlackStore; verificar instalación limpia, upgrade con datos, Flyway y permisos bajo roles reales. No reparar checksums para ocultar cambios. [Detalle](.cursor/rules/migrations.mdc).
+- **Dominio cerrado:** cada conjunto finito es enum/clase sellada en Kotlin o clase TypeScript con constructor privado, casos estáticos y un único `fromWire` en el borde. `Unknown` no concede autoridad; etiqueta y regla viven en el tipo. Vista, store y test usan el tipo; cada paso del flujo es un objeto con una responsabilidad y el dominio no importa HTTP, framework ni UI. [Detalle](.cursor/rules/closed-domain.mdc).
+- **PR y evidencia:** dos reviews independientes GPT-6.1 Sol / medium sobre head/base exactos antes del merge; registrar identidad solicitada sin inventar identidad runtime. Separar validación local, fixture, backend real, CI del PR y postmerge; cambios/rebase requieren revisión actualizada. No confundir metadata o tests omitidos con gates aprobados. [Detalle](.cursor/rules/pr-evidence.mdc).
+- **Seguridad:** identidad staff, CSRF/origen, permisos y ownership se validan en backend; el browser limpia datos privados y descarta respuestas de autoridad vieja. DB, usuarios y credenciales de BlackStore son propios; se preservan ledger/outbox, redacción y gates del conector. [Detalle](.cursor/rules/security.mdc).
+
+Son requisitos para cambios nuevos, no una certificación retroactiva de todo el runtime. Una brecha existente se registra y se corrige mediante su corte SDD; no se declara resuelta por agregar documentación.
+
 ## Relación con StoreCore
 
 StoreCore es dueño de catálogo, precios autorizados, costos autorizados y stock.

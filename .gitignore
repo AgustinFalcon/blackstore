@@ -3,6 +3,9 @@
 !/.gitignore
 !/AGENTS.md
 !/README.md
+!/.cursor/
+!/.cursor/rules/
+!/.cursor/rules/*.mdc
 !/.github/
 !/.github/workflows/
 !/.github/workflows/verify.yml

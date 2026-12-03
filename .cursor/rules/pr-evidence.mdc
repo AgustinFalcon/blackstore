@@ -1,0 +1,18 @@
+---
+description: Reviews independientes y metadata verificable por repositorio, head, base y ejecución.
+alwaysApply: true
+---
+
+# PR y evidencia
+
+- Todo PR requiere dos reviews independientes GPT-6.1 Sol / medium, en paralelo, antes del merge. Cada lane lee título/body, motivo SDD, diff completo contra la base real, estándares y corre validaciones enfocadas antes de concluir.
+- El recibo comienza `VERDICT: APPROVED | CHANGES_REQUIRED | NO-GO` e identifica repo/PR, lane, fecha/zona, proveedor, modelo/esfuerzo solicitados, head y base SHA completos, y merge-base si difiere del tip destino.
+- Distinguir identidad solicitada de identidad runtime verificable. Si el runtime no la expone, decirlo; no inventar attestation ni atribuir a otro proveedor/modelo una review realizada aquí.
+- Registrar comandos, resultados, fallos, skips, límites, fixtures y quién ejecutó cada check. No transferir un PASS de otro reviewer, head, base o repo como ejecución propia.
+- Registrar cada run alojado con URL/ID, workflow, SHA y conclusión real por job; separar PR, master postmerge y ejecución local. Un job omitido, cancelado, bloqueado por billing o no arrancado no es success.
+- Verificar gates configurados para el PR concreto. No copiar el conteo de jobs de StoreCore ni un conteo histórico como requisito vigente de BlackStore.
+- Si hay hallazgos, corregir y repetir ambas revisiones. Cambios de producto, contrato o rebase requieren nuevo dictamen exact-head/base. Un delta sólo de recibos exige revisar su atribución, ausencia de producto y diff hygiene sobre el head final.
+- Ambos APPROVED no sustituyen CI ni closeout SDD. Review no es auto-approve GitHub; no mergear por una sola lane, por fixtures o por una expectativa del manifiesto.
+- Mantener residuales/deferred/NO-GO y antecedentes fallidos; no archivar un WIP como completo mientras deba trabajo. Seguir las autorizaciones de publicación/merge del usuario, no inferirlas de esta regla.
+
+Ejemplo: `modelo solicitado: GPT-6.1 Sol; runtime no verificable; head/base: SHA; browser: HTTP sintético` no acredita homologación ni identidad runtime.
